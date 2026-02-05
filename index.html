@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuditFlow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">AuditFlow</p>
+        <h1>Turn audit preparation into a clear workflow.</h1>
+        <p class="subtitle">
+          Track readiness, owners, and evidence collection in one place while keeping auditors informed.
+        </p>
+      </div>
+      <button class="primary" type="button" id="new-audit">Start new audit</button>
+    </header>
+
+    <main>
+      <section class="overview">
+        <div class="card">
+          <h2>Current quarter audits</h2>
+          <ul class="audit-list" id="audit-list"></ul>
+        </div>
+        <div class="card">
+          <h2>Readiness snapshot</h2>
+          <div class="snapshot">
+            <div>
+              <p class="metric" id="audit-count">0</p>
+              <p class="metric-label">Active audits</p>
+            </div>
+            <div>
+              <p class="metric" id="ready-count">0</p>
+              <p class="metric-label">On track</p>
+            </div>
+            <div>
+              <p class="metric" id="risk-count">0</p>
+              <p class="metric-label">At risk</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow">
+        <div class="workflow-header">
+          <h2>Audit workflow</h2>
+          <p>Standardized steps keep every engagement consistent and measurable.</p>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-step">
+            <span class="step-tag">01</span>
+            <h3>Scope & planning</h3>
+            <p>Define objectives, risk areas, and required evidence.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-tag">02</span>
+            <h3>Request evidence</h3>
+            <p>Send templated requests and assign owners across teams.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-tag">03</span>
+            <h3>Review & testing</h3>
+            <p>Validate controls, log gaps, and document remediation.</p>
+          </article>
+          <article class="workflow-step">
+            <span class="step-tag">04</span>
+            <h3>Report & close</h3>
+            <p>Deliver findings, summarize risks, and archive evidence.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="task-board">
+        <div class="board-header">
+          <h2>Evidence checklist</h2>
+          <p>Stay ahead of deadlines by tracking each control request.</p>
+        </div>
+        <div class="board-columns">
+          <div class="board-column">
+            <h3>To collect</h3>
+            <ul id="todo-column"></ul>
+          </div>
+          <div class="board-column">
+            <h3>In review</h3>
+            <ul id="review-column"></ul>
+          </div>
+          <div class="board-column">
+            <h3>Approved</h3>
+            <ul id="approved-column"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="audit-template">
+      <li class="audit-item">
+        <div>
+          <p class="audit-title"></p>
+          <p class="audit-meta"></p>
+        </div>
+        <span class="status-pill"></span>
+      </li>
+    </template>
+
+    <template id="task-template">
+      <li class="task-item">
+        <p class="task-title"></p>
+        <p class="task-meta"></p>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
